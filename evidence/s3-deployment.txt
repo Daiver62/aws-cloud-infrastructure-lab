@@ -1,0 +1,42 @@
+S3 deployment and HTTP validation — November 27, 2026
+Source: actual CloudShell terminal output supplied during the lab.
+Selected excerpts; bucket name replaced with <BUCKET>, request identifiers omitted.
+
+~ $ aws s3 sync ~/s3-site/ s3://<BUCKET>/
+upload: s3-site/assets/favicon.ico to s3://<BUCKET>/assets/favicon.ico
+upload: s3-site/LICENSE to s3://<BUCKET>/LICENSE
+upload: s3-site/js/scripts.js to s3://<BUCKET>/js/scripts.js
+upload: s3-site/index.html to s3://<BUCKET>/index.html
+upload: s3-site/css/styles.css to s3://<BUCKET>/css/styles.css
+~ $ aws s3 ls s3://<BUCKET>/ --recursive --human-readable --summarize
+2026-11-27 19:39:28    1.1 KiB LICENSE
+2026-11-27 19:39:28   22.9 KiB assets/favicon.ico
+2026-11-27 19:39:28  231.4 KiB css/styles.css
+2026-11-27 19:39:28    4.6 KiB index.html
+2026-11-27 19:39:28    1.1 KiB js/scripts.js
+
+Total Objects: 5
+   Total Size: 261.1 KiB
+
+~ $ aws s3api get-bucket-website --bucket <BUCKET>
+{
+    "IndexDocument": {
+        "Suffix": "index.html"
+    }
+}
+
+~ $ aws s3api get-bucket-policy-status --bucket <BUCKET>
+{
+    "PolicyStatus": {
+        "IsPublic": true
+    }
+}
+
+~ $ curl -I http://<BUCKET>.s3-website.us-east-2.amazonaws.com/
+HTTP/1.1 200 OK
+[Request identifiers omitted]
+Server: AmazonS3
+Date: Fri, 27 Nov 2026 19:57:59 GMT
+Last-Modified: Fri, 27 Nov 2026 19:39:28 GMT
+ETag: "f7732263dd1a28d0becb739968e5e596"
+Content-Length: 4748

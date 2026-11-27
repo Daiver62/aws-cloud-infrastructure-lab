@@ -36,7 +36,36 @@ The services are separate demonstrations, not a single integrated application. E
 | EC2 | Amazon Linux 2023, t3.micro, Docker, Tetris container exposed on TCP 80 | Container running; HTTP 200; application opened in browser |
 | RDS | MySQL 8.4.11, db.t4g.micro, Single-AZ, encrypted storage, HeidiSQL | TCP connectivity, successful database connection, negotiated TLS cipher and three sample SQL records |
 | S3 | General purpose bucket, SSE-S3, static website, read-only public policy | Five objects (261.1 KiB), HTTP 200 from the website endpoint, rendered website in Chrome |
+## Deployment Evidence
 
+### Amazon EC2 — Docker Deployment
+
+Docker service enabled, container running, and successful HTTP validation.
+
+![Docker validation](evidence/ec2-docker.png)
+
+Tetris application running on Amazon EC2.
+
+![Tetris application](evidence/ec2-tetris.png)
+
+### Amazon RDS — MySQL Database
+
+Encrypted database connection verified through TLS.
+
+![TLS verification](evidence/rds-tls.png)
+
+Successful SQL query retrieving three sample records.
+
+![MySQL query results](evidence/rds-query.png)
+
+### Amazon S3 — Static Website Hosting
+
+Static website successfully deployed using AWS CLI and CloudShell.
+
+![S3 static website](evidence/s3-website.png)
+
+- [CLI deployment and HTTP validation](evidence/s3-deployment.txt)
+- [Complete evidence documentation](evidence/README.md)
 ## Engineering decisions
 
 - Scoped EC2 SSH and HTTP ingress and RDS MySQL ingress to the administrator's current public IPv4 address (/32).

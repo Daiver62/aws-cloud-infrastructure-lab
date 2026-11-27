@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+.aws/
+.ssh/
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+*.tar.gz
+.DS_Store
+Thumbs.db
+
+# Custom SSH keys and archives
+github_ed25519*
+unir-aws-lab-02*
+*.zip
